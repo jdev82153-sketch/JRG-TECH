@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JRG Tech | Entrar</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><span></span><a href="admin.html">Acesso administrativo</a></header>
+<main>
+<h1>JRG Tech</h1>
+<p>Entre para acompanhar o atendimento da sua empresa.</p>
+<form id="f">
+<input id="u" type="text" placeholder="Nome da empresa" aria-label="Nome da empresa" autocapitalize="none" required>
+<input id="s" type="password" placeholder="Key de acesso" aria-label="Key de acesso" required>
+<button class="acao">Entrar</button>
+<p class="aviso" id="m" role="status"></p>
+</form>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+$('f').onsubmit = async e => {
+  e.preventDefault();
+  if (!db) return $('m').textContent = 'Falta configurar o config.js.';
+  const { error } = await db.auth.signInWithPassword({ email: emailEmpresa($('u').value), password: $('s').value.trim() });
+  if (error) return $('m').textContent = 'Não foi possível entrar. Confira os dados.';
+  location.href = 'dashboard.html';
+};
+</script>
+</body>
+</html>
